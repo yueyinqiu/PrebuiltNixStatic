@@ -116,7 +116,7 @@ jobs:
             echo ""
             echo '```sh'
             echo "curl -L https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/nix-static-x86_64-linux.tar.gz | tar xz"
-            echo "./bin/nix --version"
+            echo "./nix --version"
             echo '```'
             echo ""
             echo "Or the raw binary directly:"

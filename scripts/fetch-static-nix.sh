@@ -15,4 +15,4 @@ mkdir -p "$dest"
 curl -fL "$base/nix-static-$arch-linux.tar.gz" | tar xz -C "$dest"
 
 echo "Installed to: $dest"
-"$dest/bin/nix" --version
+"$dest/nix" --version

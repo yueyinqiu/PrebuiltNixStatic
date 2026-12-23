@@ -2,7 +2,7 @@
 
 Prebuilt static Nix binaries, built from [`nixpkgs#nixStatic`](https://github.com/NixOS/nixpkgs) and published as GitHub Releases.
 
-The binary is fully statically linked (musl): no dependencies, no installation, and **no Nix needed on the target machine**. Each release provides both a raw binary and a tarball (containing exactly one file: `bin/nix`), each with its own sha256 checksum file.
+The binary is fully statically linked (musl): no dependencies, no installation, and **no Nix needed on the target machine**. Each release provides both a raw binary and a tarball (containing exactly one file: `nix`), each with its own sha256 checksum file.
 
 ## Download
 
@@ -28,7 +28,7 @@ curl -LO https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download
 curl -LO https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-x86_64-linux.tar.gz.sha256
 sha256sum -c nix-static-x86_64-linux.tar.gz.sha256
 tar xzf nix-static-x86_64-linux.tar.gz
-./bin/nix --version
+./nix --version
 ```
 
 ## What is this for?
