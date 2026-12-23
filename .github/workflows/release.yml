@@ -102,22 +102,6 @@ jobs:
           done
           {
             echo "Prebuilt static Nix binaries, built from nixpkgs \`nixos-unstable @ $rev\` (\`nixpkgs#nixStatic\`)."
-            echo ""
-            echo "### Usage"
-            echo ""
-            echo '```sh'
-            echo "curl -L https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/nix-static-x86_64-linux.tar.gz | tar xz"
-            echo "./nix --version"
-            echo '```'
-            echo ""
-            echo "Or the raw binary directly:"
-            echo ""
-            echo '```sh'
-            echo "curl -L https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/nix-static-x86_64-linux -o nix"
-            echo "chmod +x nix && ./nix --version"
-            echo '```'
-            echo ""
-            echo "Checksums: every asset has a companion \`.sha256\` file (verify with \`sha256sum -c\`)."
           } > release-notes.md
           gh release create "$rev" \
             assets/nix-static-* \
