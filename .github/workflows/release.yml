@@ -2,15 +2,11 @@ name: release
 
 on:
   schedule:
-    - cron: '37 21 * * 0'   # weekly (Sunday 21:37 UTC): check whether nix got a new version
+    - cron: '37 21 * * 0'
   workflow_dispatch:
 
 permissions:
   contents: read
-
-concurrency:
-  group: prebuilt-nix-static
-  cancel-in-progress: false
 
 jobs:
   resolve:
@@ -95,9 +91,6 @@ jobs:
             exit 0
           fi
           
-          arch="$(uname -m)"
-          version="$("./assets/nix-static-$arch-linux" --version | awk '{print $NF}')"
-          
           for f in "${binaries[@]}"; do
             a="$(basename "$f")"
             mkdir -p "pkg/$a"
@@ -107,10 +100,6 @@ jobs:
           done
           {
             echo "Prebuilt static Nix binaries, built from nixpkgs \`nixos-unstable @ $rev\` (\`nixpkgs#nixStatic\`)."
-            echo ""
-            echo "nix version: $version"
-            echo "binaries:"
-            for h in "${sha256s[@]}"; do echo "- \`$h\`"; done
             echo ""
             echo "### Usage"
             echo ""
