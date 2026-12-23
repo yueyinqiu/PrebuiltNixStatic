@@ -65,8 +65,9 @@ jobs:
           set -euo pipefail
 
           rev="${{ needs.resolve.outputs.rev }}"
-          if gh release view "$rev" >/dev/null 2>&1; then
-            echo "Release $rev already exists — skipping."
+          tag="nixpkgs-$rev"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists — skipping."
             exit 0
           fi
 
@@ -105,8 +106,8 @@ jobs:
           {
             echo "Prebuilt static Nix binaries, built from nixpkgs \`nixos-unstable @ $rev\` (\`nixpkgs#nixStatic\`)."
           } > release-notes.md
-          gh release create "$rev" \
+          gh release create "$tag" \
             assets/nix-static-* \
-            --title "$rev" \
+            --title "$tag" \
             --notes-file release-notes.md \
             --target "$GITHUB_SHA"
