@@ -77,7 +77,7 @@ jobs:
           done
 
           missing=1
-          latest="$(gh release list --limit 1 --json tagName --jq -r '.[0].tagName // ""')"
+          latest="$(gh release list --limit 1 --json tagName --jq '.[0].tagName // ""')"
           if [ -n "$latest" ]; then
             mkdir -p latest
             gh release download "$latest" --pattern 'nix-static-*.sha256' --dir latest
