@@ -34,7 +34,7 @@ jobs:
           arch="$(uname -m)"
           mkdir -p dist
           
-          out="$(nix build --no-link --print-out-paths "github:NixOS/nixpkgs/${{ needs.resolve.outputs.rev }}#nixStatic")"
+          out="$(nix build --no-link --print-out-paths "github:NixOS/nixpkgs/${{ needs.resolve.outputs.rev }}#nixStatic.out")"
           cp "$(readlink -f "$out/bin/nix")" "dist/nix-static-$arch-linux"
           
           "./dist/nix-static-$arch-linux" --version
