@@ -39,3 +39,7 @@ To change which nixpkgs gets tracked (e.g., a stable branch instead of `nixos-un
 ## License
 
 MIT — see [LICENSE](LICENSE). The binaries themselves are builds of Nix (LGPL-2.1-or-later) from nixpkgs.
+
+---
+
+All documentation in this repository are AI-generated.
