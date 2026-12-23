@@ -13,20 +13,10 @@ Stable links — they always point to the newest release:
 | x86_64-linux | <https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-x86_64-linux> | <https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-x86_64-linux.tar.gz> |
 | aarch64-linux | <https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-aarch64-linux> | <https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-aarch64-linux.tar.gz> |
 
-Prefer the raw binary? Use the link without `.tar.gz`, then `chmod +x` it (GitHub release downloads don't carry the executable bit).
-
-Or use the helper script:
-
-```sh
-curl -L https://raw.githubusercontent.com/yueyinqiu/PrebuiltNixStatic/main/scripts/fetch-static-nix.sh | bash
-```
-
-Manual download + verify:
+Example:
 
 ```sh
 curl -LO https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-x86_64-linux.tar.gz
-curl -LO https://github.com/yueyinqiu/PrebuiltNixStatic/releases/latest/download/nix-static-x86_64-linux.tar.gz.sha256
-sha256sum -c nix-static-x86_64-linux.tar.gz.sha256
 tar xzf nix-static-x86_64-linux.tar.gz
 ./nix --version
 ```
