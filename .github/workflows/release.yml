@@ -68,35 +68,35 @@ jobs:
             exit 0
           fi
 
-          binaries=()
           for f in assets/*; do
-            binaries+=("$f")
             chmod +x "$f"
-          done
-          sha256s=()
-          for f in "${binaries[@]}"; do
-            sha256s+=("$(sha256sum "$f" | cut -d' ' -f1)")
+            a="$(basename "$f")"
+            (cd assets && sha256sum "$a" > "$a.sha256")
           done
 
-          bodies="$(gh release list --json body --limit 1 --jq '.[].body')"
-          missing=0
-          for h in "${sha256s[@]}"; do
-            if ! printf '%s\n' "$bodies" | grep -qF -- "$h"; then
-              missing=1
-            fi
-          done
-
+          missing=1
+          latest="$(gh release list --limit 1 --json tagName --jq -r '.[0].tagName // ""')"
+          if [ -n "$latest" ]; then
+            mkdir -p latest
+            gh release download "$latest" --pattern 'nix-static-*.sha256' --dir latest
+            missing=0
+            for f in assets/nix-static-*.sha256; do
+              if ! cmp -s "$f" "latest/$(basename "$f")" 2>/dev/null; then
+                missing=1
+              fi
+            done
+          fi
           if [ "$missing" -eq 0 ]; then
             echo "All binaries are already released — skipping."
             exit 0
           fi
           
-          for f in "${binaries[@]}"; do
+          for f in assets/nix-static-*-linux; do
             a="$(basename "$f")"
             mkdir -p "pkg/$a"
             cp "$f" "pkg/$a/nix"
             tar czf "assets/$a.tar.gz" -C "pkg/$a" nix
-            (cd assets && sha256sum "$a" > "$a.sha256" && sha256sum "$a.tar.gz" > "$a.tar.gz.sha256")
+            (cd assets && sha256sum "$a.tar.gz" > "$a.tar.gz.sha256")
           done
           {
             echo "Prebuilt static Nix binaries, built from nixpkgs \`nixos-unstable @ $rev\` (\`nixpkgs#nixStatic\`)."
@@ -119,6 +119,6 @@ jobs:
           } > release-notes.md
           gh release create "$rev" \
             assets/nix-static-* \
-            --title "nix $version" \
+            --title "$rev" \
             --notes-file release-notes.md \
             --target "$GITHUB_SHA"
