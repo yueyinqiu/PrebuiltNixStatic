@@ -68,8 +68,10 @@ jobs:
             exit 0
           fi
 
+          binaries=()
           for f in assets/*; do
             chmod +x "$f"
+            binaries+=("$f")
             a="$(basename "$f")"
             (cd assets && sha256sum "$a" > "$a.sha256")
           done
@@ -91,7 +93,7 @@ jobs:
             exit 0
           fi
           
-          for f in assets/nix-static-*-linux; do
+          for f in "${binaries[@]}"; do
             a="$(basename "$f")"
             mkdir -p "pkg/$a"
             cp "$f" "pkg/$a/nix"
